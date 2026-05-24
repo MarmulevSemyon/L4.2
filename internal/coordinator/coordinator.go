@@ -63,26 +63,30 @@ func Run(peers []string, pattern string, fileName string, flags grep.Flags) erro
 		if res.err != nil {
 			failed++
 			fmt.Fprintf(os.Stderr, "peer %s failed: %v\n", res.peer, res.err)
-		} else if !res.resp.OK {
+			continue
+		}
+
+		if !res.resp.OK {
 			failed++
 			fmt.Fprintf(os.Stderr, "peer %s error: %s\n", res.peer, res.resp.Error)
+			continue
+		}
+		success++
+
+		if flags.Count {
+			totalCount += res.resp.Count
 		} else {
-			success++
-
-			if flags.Count {
-				totalCount += res.resp.Count
-			} else {
-				allLines = append(allLines, res.resp.Lines...)
-			}
+			allLines = append(allLines, res.resp.Lines...)
 		}
+	}
 
-		if success >= quorum {
-			break
-		}
-
-		if failed > len(peers)-quorum {
-			return fmt.Errorf("quorum not reached: success=%d, failed=%d, quorum=%d", success, failed, quorum)
-		}
+	if success < quorum {
+		return fmt.Errorf(
+			"quorum not reached: success=%d, failed=%d, quorum=%d",
+			success,
+			failed,
+			quorum,
+		)
 	}
 
 	if flags.Count {
