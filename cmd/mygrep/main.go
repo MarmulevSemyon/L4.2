@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	"mygrep/internal/coordinator"
-	"mygrep/internal/grep"
-	"mygrep/internal/worker"
+	"github.com/MarmulevSemyon/distributed-grep/internal/coordinator"
+	"github.com/MarmulevSemyon/distributed-grep/internal/grep"
+	"github.com/MarmulevSemyon/distributed-grep/internal/worker"
 )
 
 func main() {

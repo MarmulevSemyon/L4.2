@@ -1,6 +1,6 @@
 package protocol
 
-import "mygrep/internal/grep"
+import "github.com/MarmulevSemyon/distributed-grep/internal/grep"
 
 // GrepRequest описывает задание, которое coordinator отправляет worker-серверу.
 type GrepRequest struct {

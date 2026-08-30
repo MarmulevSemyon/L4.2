@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"mygrep/internal/grep"
-	"mygrep/internal/protocol"
+	"github.com/MarmulevSemyon/distributed-grep/internal/grep"
+	"github.com/MarmulevSemyon/distributed-grep/internal/protocol"
 )
 
 // Run запускает HTTP-сервер worker на указанном адресе.

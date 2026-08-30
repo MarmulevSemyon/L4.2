@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"mygrep/internal/grep"
-	"mygrep/internal/protocol"
+	"github.com/MarmulevSemyon/distributed-grep/internal/grep"
+	"github.com/MarmulevSemyon/distributed-grep/internal/protocol"
 )
 
 type peerResult struct {
@@ -21,7 +21,8 @@ type peerResult struct {
 	err  error
 }
 
-// Run запускает HTTP-сервер worker на указанном адресе.
+// Run выполняет распределённый поиск по файлу,
+// распределяя его части между worker-серверами.
 func Run(peers []string, pattern string, fileName string, flags grep.Flags) error {
 	data, err := os.ReadFile(fileName)
 	if err != nil {
